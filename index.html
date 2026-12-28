@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d14" />
+  <title>Nova Studio — AI Video & Shayari Editor</title>
+  <style>
+    :root {
+      --bg:#0b0d14; --panel:#131722; --panel2:#191f2d; --line:#272e40;
+      --text:#f5f7ff; --muted:#929bb0; --accent:#9b7bff; --accent2:#54d6c5;
+      --pink:#ff77a8; --yellow:#ffc86b; --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 80% -10%,#252044 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .app{display:flex;min-height:100vh}
+    .sidebar{width:248px;flex-shrink:0;border-right:1px solid var(--line);background:rgba(15,18,28,.92);padding:22px 16px;display:flex;flex-direction:column;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;padding:2px 8px}
+    .brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#5c4de0);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px #8064ff40}
+    .brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}
+    .nav-label{font-size:10px;color:#69738b;text-transform:uppercase;letter-spacing:1.4px;padding:0 11px;margin-bottom:7px}
+    .nav{display:grid;gap:5px}
+    .nav button{border:0;background:transparent;color:#aab2c5;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}
+    .nav button:hover,.nav button.active{background:#25213c;color:#fff}
+    .nav button.active{box-shadow:inset 3px 0 var(--accent)}
+    .nav .ico{width:20px;text-align:center;font-size:16px}
+    .side-bottom{margin-top:auto;background:linear-gradient(145deg,#252044,#172332);border:1px solid #3b345d;padding:15px;border-radius:15px}
+    .side-bottom b{font-size:12px}.side-bottom p{font-size:11px;line-height:1.5;color:#aeb5c8;margin:7px 0 0}
+    .main{flex:1;min-width:0;padding:26px clamp(16px,3vw,42px) 50px;max-width:1600px;margin:0 auto;width:100%}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}
+    .eyebrow{color:var(--accent2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(25px,3vw,36px);margin:7px 0 5px;letter-spacing:-1.1px}
+    .sub{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .pill{border:1px solid #28554f;background:#122b2b;color:#8ce6d8;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700}
+    .avatar{height:37px;width:37px;border-radius:50%;display:grid;place-items:center;background:#332a50;border:1px solid #594b80}
+    .page{display:none}.page.active{display:block}
+    .hero{border:1px solid #3a315b;border-radius:23px;padding:clamp(20px,3vw,34px);background:linear-gradient(115deg,#211b3b 0%,#171d30 56%,#122a32 100%);position:relative;overflow:hidden;margin-bottom:22px}
+    .hero:after{content:"✦";position:absolute;right:7%;top:0;font-size:150px;color:#ffffff08;transform:rotate(15deg)}
+    .hero h2{font-size:clamp(22px,3vw,31px);margin:8px 0}.hero p{color:#b7bdd0;max-width:650px;font-size:13px;line-height:1.7}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
+    .btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,#a88bff,#7358e8);color:white;font-size:12px;font-weight:750;box-shadow:0 7px 20px #8064ff2b}
+    .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .btn.secondary{background:#252b3b;border:1px solid #394257;box-shadow:none;color:#e5e9f5}
+    .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:#cbd2e3}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}
+    .section-head h3{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .feature-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:144px;cursor:pointer;transition:.2s}
+    .feature-card:hover{border-color:#6555a0;transform:translateY(-2px);background:#171b2a}
+    .feature-icon{width:38px;height:38px;border-radius:12px;background:#292344;display:grid;place-items:center;font-size:19px;margin-bottom:13px}
+    .feature-card h4{font-size:13px;margin:0 0 5px}.feature-card p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+    .two-col{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+    .panel h3{font-size:15px;margin:0 0 6px}.panel .hint{font-size:11px;color:var(--muted);margin:0 0 15px;line-height:1.5}
+    label{display:block;color:#b9c1d3;font-size:11px;font-weight:650;margin:13px 0 7px}
+    textarea,input[type=text],select{width:100%;background:#0e121c;border:1px solid #30384b;border-radius:11px;color:var(--text);padding:12px;outline:none;font-size:12px}
+    textarea{resize:vertical;min-height:116px;line-height:1.6}textarea:focus,input:focus,select:focus{border-color:#8067d8}
+    .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+    .chips{display:flex;gap:7px;flex-wrap:wrap}
+    .chip{border:1px solid #333b50;background:#1a2030;color:#aeb8cc;border-radius:30px;padding:7px 10px;font-size:10px}
+    .chip.selected{border-color:#8d75e8;background:#2a2346;color:#fff}
+    .preview{min-height:300px;border-radius:15px;background:linear-gradient(155deg,#29213e,#172533 58%,#10141e);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+    .preview:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#a78bff1c,transparent 48%)}
+    .preview-content{position:relative;z-index:1}.preview .play{height:54px;width:54px;border-radius:50%;border:1px solid #ffffff44;background:#ffffff16;display:grid;place-items:center;margin:0 auto 15px;font-size:20px}
+    .preview h2{font-family:Georgia,serif;font-size:clamp(19px,3vw,27px);line-height:1.45;text-shadow:0 3px 20px #000;margin:0 0 8px}
+    .preview small{font-size:10px;color:#bfc4d4}
+    .status{font-size:11px;color:var(--accent2);margin-top:12px;min-height:17px}
+    .record-box{border:1px dashed #4a4567;border-radius:14px;padding:17px;text-align:center;background:#17172a}
+    .record-dot{width:48px;height:48px;border-radius:50%;background:#402238;color:#ff8cac;display:grid;place-items:center;font-size:21px;margin:0 auto 9px}
+    .recording{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #ff608522}}
+    .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .tool{background:#101520;border:1px solid #2b3447;border-radius:12px;padding:12px;text-align:center;color:#d5dbea;font-size:11px}
+    .tool span{display:block;font-size:18px;margin-bottom:5px}
+    .timeline{background:#0e121b;border:1px solid #2a3244;border-radius:13px;padding:13px;margin-top:14px}
+    .track{height:25px;border-radius:6px;margin:7px 0;background:linear-gradient(90deg,#6e54c5,#9d7fff 45%,#3e9d9b);opacity:.85}
+    .track.audio{height:17px;background:repeating-linear-gradient(90deg,#2c8e80 0 5px,#1d5b58 5px 9px)}
+    .track.caption{height:17px;background:linear-gradient(90deg,#d4779e,#e9b26a)}
+    .muted{color:var(--muted)}
+    .notice{border:1px solid #5b4a2b;background:#292316;color:#e6ca8f;padding:12px 14px;border-radius:12px;font-size:11px;line-height:1.6;margin-top:14px}
+    .footer{margin-top:30px;text-align:center;color:#626d82;font-size:10px}
+    .mobile-nav{display:none}
+    @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:215px}.two-col{grid-template-columns:1fr}}
+    @media(max-width:680px){.app{display:block}.sidebar{display:none}.main{padding:19px 14px 90px}.topbar{margin-bottom:20px}.top-actions .pill{display:none}.cards{gap:9px}.feature-card{padding:13px;min-height:135px}.hero{border-radius:17px}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;background:#111521f5;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav button{border:0;background:none;color:#9ca6bb;font-size:9px;display:grid;gap:4px;justify-items:center}.mobile-nav button span{font-size:17px}.mobile-nav button.active{color:#c1aaff}.topbar h1{font-size:25px}.preview{min-height:240px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>Nova Studio</strong><small>AI Video Creation</small></div></div>
+    <div><div class="nav-label">Workspace</div><nav class="nav">
+      <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+      <button data-page="ai-video"><span class="ico">✧</span>AI Video Generator</button>
+      <button data-page="shayari"><span class="ico">♡</span>Shayari Studio</button>
+      <button data-page="captions"><span class="ico">▤</span>Auto Captions</button>
+      <button data-page="editor"><span class="ico">✂</span>Video Editor</button>
+    </nav></div>
+    <div><div class="nav-label">Library</div><nav class="nav">
+      <button data-page="templates"><span class="ico">▦</span>Templates & Effects</button>
+      <button data-page="audio"><span class="ico">♫</span>Music & Voice</button>
+    </nav></div>
+    <div class="side-bottom"><b>✦ Free-first creation</b><p>Editing tools are open in this demo. AI generation needs a connected backend.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">Create • Edit • Inspire</div><h1 id="page-title">Welcome to Nova Studio</h1><p class="sub" id="page-sub">Your creative space for videos, captions and shayari.</p></div>
+      <div class="top-actions"><span class="pill">✦ FREE EDITING DEMO</span><div class="avatar">✦</div></div>
+    </header>
+
+    <section class="page active" id="home">
+      <div class="hero"><div class="eyebrow">Your all-in-one creative studio</div><h2>Ideas ko videos mein badlo.</h2><p>Prompt se AI video, apni awaaz se professional shayari reel, stylish captions aur multi-layer editing — sab ek hi creative workspace mein.</p><div class="hero-actions"><button class="btn" data-go="ai-video">✧ Create AI Video</button><button class="btn secondary" data-go="shayari">♡ Make Shayari Reel</button></div></div>
+      <div class="section-head"><h3>Start creating</h3><span>Choose a workspace</span></div>
+      <div class="cards">
+        <div class="feature-card" data-go="ai-video"><div class="feature-icon">✧</div><h4>AI Video Generator</h4><p>Write a prompt and plan a realistic video with voice-over.</p></div>
+        <div class="feature-card" data-go="shayari"><div class="feature-icon">♡</div><h4>AI Shayari Studio</h4><p>Turn typed or recorded shayari into a cinematic reel.</p></div>
+        <div class="feature-card" data-go="captions"><div class="feature-icon">▤</div><h4>Auto Caption Studio</h4><p>Style captions with fonts, colours, effects and animation.</p></div>
+        <div class="feature-card" data-go="editor"><div class="feature-icon">✂</div><h4>Professional Editor</h4><p>Preview your layers and build an editing timeline.</p></div>
+      </div>
+      <div class="section-head"><h3>Creative tools</h3><span>Explore more</span></div>
+      <div class="cards">
+        <div class="feature-card" data-go="templates"><div class="feature-icon">▦</div><h4>Templates & Effects</h4><p>Explore styles, transitions and visual ideas.</p></div>
+        <div class="feature-card" data-go="audio"><div class="feature-icon">♫</div><h4>Music & Voice</h4><p>Voice-over, sound cleanup and background music tools.</p></div>
+        <div class="feature-card" data-go="captions"><div class="feature-icon">Aa</div><h4>Text Animation</h4><p>Make every word stand out with custom motion.</p></div>
+        <div class="feature-card" data-go="editor"><div class="feature-icon">◈</div><h4>Layer Editing</h4><p>Arrange video, audio and captions on a timeline.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="ai-video">
+      <div class="two-col">
+        <div class="panel"><h3>✧ AI Video Generator</h3><p class="hint">Describe the video you imagine. This demo prepares your creative brief; connect an AI video service to generate the actual footage.</p>
+          <label for="videoPrompt">Your video prompt</label><textarea id="videoPrompt" placeholder="Example: An Indian young man walking alone on a rainy street at night, cinematic realistic visuals, emotional mood..."></textarea>
+          <label>Visual style</label><div class="chips" data-choice="visual-style"><button class="chip selected">Realistic</button><button class="chip">Cinematic</button><button class="chip">Documentary</button><button class="chip">Anime</button><button class="chip">3D</button></div>
+          <div class="row"><div><label>Video format</label><select id="videoFormat"><option>9:16 — Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — Square</option></select></div><div><label>Voice language</label><select id="videoLanguage"><option>Hindi</option><option>English</option><option>Hinglish</option><option>Other Indian language</option></select></div></div>
+          <label>Include in video</label><div class="chips" data-choice="video-options"><button class="chip selected">AI voice-over</button><button class="chip selected">Captions</button><button class="chip selected">Background music</button><button class="chip">Scene transitions</button></div>
+          <div style="margin-top:17px"><button class="btn" id="planVideo">✦ Prepare video plan</button></div><div class="status" id="videoStatus" aria-live="polite"></div>
+        </div>
+        <div class="panel"><h3>Video preview</h3><p class="hint">Your generated video will appear here after an AI backend is connected.</p><div class="preview"><div class="preview-content"><div class="play">▶</div><h2>Your next story<br/>starts here.</h2><small>AI VIDEO PREVIEW AREA</small></div></div><div class="notice">Demo mode: no video is generated or uploaded yet. Add a secure backend/API to enable real AI generation.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="shayari">
+      <div class="two-col">
+        <div class="panel"><h3>♡ AI Professional Shayari Maker</h3><p class="hint">Type your shayari or record your own voice. Plan a cinematic reel with matched visuals, music and captions.</p>
+          <label>Your shayari</label><textarea id="shayariText" placeholder="Apni shayari yahan likhein..."></textarea>
+          <label>Or record your shayari</label><div class="record-box"><div class="record-dot" id="recordDot">🎙</div><div style="font-size:12px;font-weight:700" id="recordLabel">Record your voice</div><p class="hint" style="margin:6px 0 12px">Allow microphone access when your browser asks.</p><div class="row"><button class="btn" id="recordBtn">● Start recording</button><button class="btn secondary" id="stopBtn" disabled>■ Stop</button></div><audio id="audioPlayback" controls style="width:100%;margin-top:12px;display:none"></audio></div>
+          <div class="row"><div><label>Shayari mood</label><select id="shayariMood"><option>Sad / Emotional</option><option>Romantic</option><option>Attitude</option><option>Friendship</option><option>Motivational</option><option>Peaceful</option></select></div><div><label>Voice treatment</label><select id="voiceStyle"><option>Natural & clear</option><option>Soft cinematic</option><option>Deep voice feel</option><option>Studio polish</option></select></div></div>
+          <label>Video look</label><div class="chips" data-choice="shayari-look"><button class="chip selected">Cinematic</button><button class="chip">Rainy night</button><button class="chip">Romantic</button><button class="chip">Minimal lyrics</button><button class="chip">Dark aesthetic</button></div>
+          <div style="margin-top:17px"><button class="btn" id="shayariPlan">✦ Create shayari reel plan</button></div><div class="status" id="shayariStatus" aria-live="polite"></div>
+        </div>
+        <div class="panel"><h3>Shayari reel preview</h3><p class="hint">A sample visual layout for your poetry reel.</p><div class="preview" id="shayariPreview"><div class="preview-content"><div class="play">♡</div><h2 id="shayariPreviewText">कुछ बातें दिल में ही रह जाती हैं...</h2><small>YOUR VOICE • YOUR WORDS • YOUR STYLE</small></div></div>
+          <div class="section-head"><h3>AI production checklist</h3></div><div class="tool-grid"><div class="tool"><span>🎙</span>Voice clean-up</div><div class="tool"><span>♫</span>Music match</div><div class="tool"><span>▤</span>Lyrics captions</div><div class="tool"><span>🎞</span>Scene visuals</div><div class="tool"><span>✦</span>Word effects</div><div class="tool"><span>◷</span>Timing sync</div></div>
+          <div class="notice">Original voice and wording should stay intact by default. AI enhancements and extra lines can be optional.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="captions">
+      <div class="two-col">
+        <div class="panel"><h3>▤ Auto Caption Studio</h3><p class="hint">Try caption styling controls. Speech-to-text needs a transcription engine connected to the app.</p>
+          <label>Caption text</label><textarea id="captionText">कुछ बातें दिल में ही रह जाती हैं...</textarea>
+          <label>Font style</label><select id="captionFont"><option>Georgia — Poetry</option><option>Arial — Clean</option><option>Trebuchet — Modern</option><option>Courier New — Typewriter</option></select>
+          <div class="row"><div><label>Text colour</label><input type="color" id="captionColor" value="#ffffff" style="width:100%;height:39px;background:#101520;border:1px solid #30384b;border-radius:9px;padding:4px"/></div><div><label>Highlight colour</label><input type="color" id="highlightColor" value="#ffc86b" style="width:100%;height:39px;background:#101520;border:1px solid #30384b;border-radius:9px;padding:4px"/></div></div>
+          <label>Animation</label><div class="chips" data-choice="caption-animation"><button class="chip selected">Fade</button><button class="chip">Pop</button><button class="chip">Bounce</button><button class="chip">Typewriter</button><button class="chip">Word highlight</button><button class="chip">Slide up</button></div>
+          <label>Text effect</label><div class="chips" data-choice="caption-effect"><button class="chip selected">Shadow</button><button class="chip">Glow</button><button class="chip">Outline</button><button class="chip">3D look</button><button class="chip">Background box</button></div>
+          <label>Caption size <span id="sizeValue" class="muted">28 px</span></label><input type="range" id="captionSize" min="16" max="54" value="28" style="width:100%;accent-color:#9b7bff"/>
+        </div>
+        <div class="panel"><h3>Live caption preview</h3><p class="hint">Preview updates as you change the style.</p><div class="preview"><div class="preview-content"><h2 id="captionPreview">कुछ बातें दिल में ही रह जाती हैं...</h2><small>CAPTION PREVIEW</small></div></div><div class="status" id="captionStatus">Change any setting to preview your style.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="editor">
+      <div class="panel"><h3>✂ Professional Video Editor</h3><p class="hint">Starter timeline layout. Real video decoding, trimming and export can be added with an editing engine.</p>
+        <div class="preview"><div class="preview-content"><div class="play">▶</div><h2>Drop your creative<br/>story here.</h2><small>VIDEO CANVAS · 9:16</small></div></div>
+        <div class="row" style="margin-top:14px"><button class="btn secondary" id="addVideoLayer">＋ Video layer</button><button class="btn secondary" id="addAudioLayer">＋ Audio layer</button><button class="btn secondary" id="addTextLayer">＋ Text layer</button><button class="btn ghost" id="resetTimeline">Reset timeline</button></div>
+        <div class="timeline" id="timeline"><div class="muted" style="font-size:10px">00:00 ───────────────────────── 00:15</div><div class="track"></div><div class="track audio"></div><div class="track caption"></div><div class="muted" style="font-size:10px">Video track · Audio track · Caption track</div></div>
+        <div class="notice">This is a UI prototype, not a full nonlinear editor yet. Connect a browser/mobile editing engine for real timeline editing and export.</div>
+      </div>
+    </section>
+
+    <section class="page" id="templates">
+      <div class="section-head"><h3>Templates & Effects Library</h3><span>Starter style collection</span></div>
+      <div class="cards">
+        <div class="feature-card"><div class="feature-icon">🌧</div><h4>Rainy Poetry</h4><p>Moody rain visuals with elegant lyric placement.</p></div>
+        <div class="feature-card"><div class="feature-icon">🌅</div><h4>Golden Romance</h4><p>Warm cinematic colours and soft transitions.</p></div>
+        <div class="feature-card"><div class="feature-icon">⚡</div><h4>Bold Attitude</h4><p>High contrast, punchy text and fast cuts.</p></div>
+        <div class="feature-card"><div class="feature-icon">✨</div><h4>Dream Glow</h4><p>Soft glow, blur and dreamy motion style.</p></div>
+        <div class="feature-card"><div class="feature-icon">🎞</div><h4>Film Look</h4><p>Grain, cinematic framing and muted tones.</p></div>
+        <div class="feature-card"><div class="feature-icon">💬</div><h4>Word Pop</h4><p>Animated word-by-word caption concept.</p></div>
+        <div class="feature-card"><div class="feature-icon">🎧</div><h4>Lo-fi Story</h4><p>Calm visual rhythm for spoken poetry.</p></div>
+        <div class="feature-card"><div class="feature-icon">🪄</div><h4>Minimal Clean</h4><p>Simple typography with smooth fade motion.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="audio">
+      <div class="two-col"><div class="panel"><h3>♫ Music & Voice Studio</h3><p class="hint">Audio tools workspace concept.</p><label>Choose a sound mood</label><div class="chips" data-choice="music-mood"><button class="chip selected">Emotional</button><button class="chip">Romantic</button><button class="chip">Lo-fi</button><button class="chip">Epic</button><button class="chip">Peaceful</button></div><label>Voice tools</label><div class="tool-grid"><div class="tool"><span>🎙</span>Record</div><div class="tool"><span>✧</span>Noise reduction</div><div class="tool"><span>◖</span>Voice effects</div><div class="tool"><span>♫</span>Music match</div><div class="tool"><span>▥</span>Volume balance</div><div class="tool"><span>◌</span>Reverb</div></div><div class="notice">Use licensed, royalty-free, or user-provided music. Popular commercial songs need the appropriate rights.</div></div><div class="panel"><h3>Audio library</h3><p class="hint">Connect your own licensed music library or audio provider.</p><div class="record-box"><div class="record-dot">♫</div><b style="font-size:12px">Your music collection</b><p class="hint">No tracks connected in this demo.</p><button class="btn secondary" id="musicInfo">Learn about audio integration</button></div><div class="status" id="musicStatus"></div></div></div>
+    </section>
+
+    <div class="footer">Nova Studio prototype · Built for a free-first creative experience · Connect secure AI services before production</div>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button>
+  <button data-page="ai-video"><span>✧</span>AI Video</button>
+  <button data-page="shayari"><span>♡</span>Shayari</button>
+  <button data-page="captions"><span>▤</span>Captions</button>
+  <button data-page="editor"><span>✂</span>Editor</button>
+</nav>
+<script>
+  const pageInfo = {
+    home:["Welcome to Nova Studio","Your creative space for videos, captions and shayari."],
+    "ai-video":["AI Video Generator","Describe your idea and prepare an AI video brief."],
+    shayari:["AI Shayari Studio","Turn your words or recorded voice into a poetry reel."],
+    captions:["Auto Caption Studio","Create your own animated caption style."],
+    editor:["Professional Video Editor","Arrange your video, audio and text layers."],
+    templates:["Templates & Effects","Find a visual direction for your next creation."],
+    audio:["Music & Voice Studio","Shape the sound of your story."]
+  };
+  function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+    document.getElementById("page-title").textContent=pageInfo[id][0];
+    document.getElementById("page-sub").textContent=pageInfo[id][1];
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+  document.querySelectorAll("[data-choice]").forEach(group=>{
+    group.querySelectorAll(".chip").forEach(chip=>chip.addEventListener("click",()=>{
+      if(group.dataset.choice==="video-options") chip.classList.toggle("selected");
+      else {group.querySelectorAll(".chip").forEach(c=>c.classList.remove("selected"));chip.classList.add("selected");}
+    }));
+  });
+  document.getElementById("planVideo").addEventListener("click",()=>{
+    const prompt=document.getElementById("videoPrompt").value.trim();
+    document.getElementById("videoStatus").textContent=prompt?"✓ Video brief ready. Connect an AI video backend to generate footage.":"Please write a video prompt first.";
+  });
+  const shText=document.getElementById("shayariText"), shPreview=document.getElementById("shayariPreviewText");
+  shText.addEventListener("input",()=>{shPreview.textContent=shText.value.trim()||"कुछ बातें दिल में ही रह जाती हैं...";});
+  document.getElementById("shayariPlan").addEventListener("click",()=>{
+    const hasText=shText.value.trim(), hasAudio=document.getElementById("audioPlayback").src;
+    document.getElementById("shayariStatus").textContent=(hasText||hasAudio)?"✓ Shayari reel brief ready. Connect transcription, audio processing and video generation services for the final reel.":"Please type your shayari or record your voice first.";
+  });
+  // Browser microphone recording demo
+  let recorder=null, chunks=[], stream=null;
+  const recordBtn=document.getElementById("recordBtn"), stopBtn=document.getElementById("stopBtn");
+  recordBtn.addEventListener("click",async()=>{
+    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){document.getElementById("recordLabel").textContent="Recording is not supported in this browser.";return;}
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks=[];recorder=new MediaRecorder(stream);
+      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=()=>{
+        const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+        const url=URL.createObjectURL(blob), player=document.getElementById("audioPlayback");
+        player.src=url;player.style.display="block";
+        document.getElementById("recordLabel").textContent="Recording saved in this page. Play it below.";
+        document.getElementById("recordDot").classList.remove("recording");
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      recorder.start();recordBtn.disabled=true;stopBtn.disabled=false;
+      document.getElementById("recordLabel").textContent="Recording... speak your shayari.";
+      document.getElementById("recordDot").classList.add("recording");
+    }catch(err){document.getElementById("recordLabel").textContent="Microphone permission was not granted or unavailable.";}
+  });
+  stopBtn.addEventListener("click",()=>{if(recorder&&recorder.state!=="inactive"){recorder.stop();recordBtn.disabled=false;stopBtn.disabled=true;}});
+  // Caption live preview
+  const capText=document.getElementById("captionText"), capPreview=document.getElementById("captionPreview");
+  function updateCaption(){
+    capPreview.textContent=capText.value||"Your caption preview";
+    capPreview.style.color=document.getElementById("captionColor").value;
+    capPreview.style.fontFamily=document.getElementById("captionFont").value.split(" — ")[0];
+    capPreview.style.fontSize=document.getElementById("captionSize").value+"px";
+    const effect=document.querySelector('[data-choice="caption-effect"] .selected')?.textContent||"Shadow";
+    capPreview.style.textShadow=effect==="Glow"?"0 0 18px "+document.getElementById("highlightColor").value:effect==="3D look"?"2px 3px 0 #51446d, 4px 5px 0 #090b12":"0 3px 16px #000";
+    document.getElementById("sizeValue").textContent=document.getElementById("captionSize").value+" px";
+    document.getElementById("captionStatus").textContent="Preview updated · "+(document.querySelector('[data-choice="caption-animation"] .selected')?.textContent||"Fade")+" animation selected";
+  }
+  ["input","change"].forEach(evt=>{
+    capText.addEventListener(evt,updateCaption);
+    document.getElementById("captionColor").addEventListener(evt,updateCaption);
+    document.getElementById("highlightColor").addEventListener(evt,updateCaption);
+    document.getElementById("captionFont").addEventListener(evt,updateCaption);
+    document.getElementById("captionSize").addEventListener(evt,updateCaption);
+  });
+  document.querySelectorAll('[data-choice="caption-animation"] .chip,[data-choice="caption-effect"] .chip').forEach(b=>b.addEventListener("click",updateCaption));
+  updateCaption();
+  // Simple editable timeline tracks
+  const timeline=document.getElementById("timeline");
+  function addTrack(label,cls){const el=document.createElement("div");el.className="track "+cls;el.title=label;timeline.appendChild(el);}
+  document.getElementById("addVideoLayer").onclick=()=>addTrack("Video layer","video");
+  document.getElementById("addAudioLayer").onclick=()=>addTrack("Audio layer","audio");
+  document.getElementById("addTextLayer").onclick=()=>addTrack("Text layer","caption");
+  document.getElementById("resetTimeline").onclick=()=>{timeline.innerHTML='<div class="muted" style="font-size:10px">00:00 ───────────────────────── 00:15</div><div class="track"></div><div class="track audio"></div><div class="track caption"></div><div class="muted" style="font-size:10px">Video track · Audio track · Caption track</div>';};
+  document.getElementById("musicInfo").onclick=()=>document.getElementById("musicStatus").textContent="Add a licensed music provider or your own audio upload workflow in the production version.";
+</script>
+</body>
+</html>
