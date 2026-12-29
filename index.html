@@ -1,17 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shayari Studio</title>
+<title>Shayari Studio - AI Reel Maker</title>
 
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
@@ -24,14 +23,15 @@ body {
   max-width: 480px;
   margin: auto;
   min-height: 100vh;
-  padding: 25px 20px;
+  padding: 20px;
+  position: relative;
 }
 
 header {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .logo {
@@ -51,7 +51,7 @@ header h2 {
 header p {
   color: #999;
   font-size: 12px;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .welcome {
@@ -73,44 +73,59 @@ header p {
 
 .create-btn {
   width: 100%;
-  padding: 19px;
-  margin-top: 35px;
+  padding: 18px;
+  margin-top: 30px;
   border: none;
   border-radius: 15px;
   background: linear-gradient(110deg,#a855f7,#6366f1);
   color: white;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.create-btn:active {
+  transform: scale(0.98);
 }
 
 .page {
   display: none;
+  animation: fadeIn 0.3s ease;
 }
 
 .page.active {
   display: block;
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .back {
   border: none;
   background: #22222b;
   color: white;
-  padding: 11px 16px;
+  padding: 10px 16px;
   border-radius: 10px;
-  margin-top: 30px;
+  margin-top: 15px;
   cursor: pointer;
+  font-size: 14px;
 }
 
 .project-title {
-  margin-top: 45px;
-  font-size: 25px;
+  margin-top: 25px;
+}
+
+.project-title h2 {
+  font-size: 24px;
 }
 
 .project-title p {
   font-size: 13px;
   color: #999;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 .project {
@@ -121,18 +136,23 @@ header p {
   background: #1b1b25;
   border: 1px solid #30303b;
   border-radius: 16px;
-  margin-top: 25px;
+  margin-top: 18px;
   cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.project:hover {
+  border-color: #a855f7;
 }
 
 .project-icon {
-  width: 55px;
-  height: 55px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
   border-radius: 13px;
   background: #35204c;
-  font-size: 27px;
+  font-size: 25px;
 }
 
 .project-info {
@@ -146,7 +166,7 @@ header p {
 .project-info p {
   color: #999;
   font-size: 12px;
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
 .arrow {
@@ -154,13 +174,242 @@ header p {
   font-size: 23px;
 }
 
-.coming {
-  margin-top: 15px;
-  text-align: center;
-  color: #777;
-  font-size: 12px;
+/* EDITOR STYLES */
+.editor-box {
+  margin-top: 20px;
 }
 
+.editor-box label {
+  display: block;
+  font-size: 13px;
+  color: #bbb;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #181822;
+  border: 1px solid #30303b;
+  border-radius: 14px;
+  padding: 14px;
+  color: white;
+  font-size: 15px;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+}
+
+textarea:focus {
+  border-color: #a855f7;
+}
+
+/* CATEGORIES GRID */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cat-btn {
+  padding: 11px 6px;
+  background: #1b1b25;
+  border: 1px solid #30303b;
+  border-radius: 12px;
+  color: #ddd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.cat-btn.selected {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  border-color: transparent;
+  color: white;
+  font-weight: bold;
+}
+
+/* IMPORT FILE BOX */
+.upload-box {
+  margin-top: 20px;
+  border: 2px dashed #4b3a66;
+  background: #181523;
+  border-radius: 16px;
+  padding: 35px 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-box span {
+  font-size: 38px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.upload-box p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.upload-box small {
+  font-size: 11px;
+  color: #888;
+  display: block;
+  margin-top: 6px;
+}
+
+#fileInfo {
+  margin-top: 15px;
+  background: #1f1f2b;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #a855f7;
+  display: none;
+}
+
+/* PROCESSING LOADER */
+.loader-box {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 4px solid #2b2b38;
+  border-top: 4px solid #a855f7;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.ai-steps {
+  margin-top: 25px;
+  text-align: left;
+  background: #181822;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.ai-step {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-step:last-child {
+  margin-bottom: 0;
+}
+
+.ai-step.done {
+  color: #4ade80;
+}
+
+/* 9:16 REEL PREVIEW */
+.reel-container {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 500px;
+  background: linear-gradient(160deg, #1a1025, #0f172a, #000);
+  border-radius: 20px;
+  margin: 20px auto 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #353545;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.reel-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.reel-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+}
+
+.reel-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: rgba(0,0,0,0.55);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  color: #e2e8f0;
+  backdrop-filter: blur(4px);
+}
+
+.reel-text {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+  white-space: pre-wrap;
+  animation: textPulse 3s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.music-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 3;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.sec-btn {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #353545;
+  background: #1b1b25;
+  color: white;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -168,103 +417,349 @@ header p {
 
 <div class="app">
 
-<!-- HOME SCREEN -->
-
+<!-- 1. HOME SCREEN -->
 <section id="home" class="page active">
+  <header>
+    <div class="logo">✦</div>
+    <div>
+      <h2>Shayari Studio</h2>
+      <p>AI Video Creation</p>
+    </div>
+  </header>
 
-<header>
-  <div class="logo">✦</div>
-  <div>
-    <h2>Shayari Studio</h2>
-    <p>AI Video Creation</p>
+  <div class="welcome">
+    <h1>Create Something<br>Beautiful ✨</h1>
+    <p>
+      Turn your ideas and shayari<br>
+      into automatic AI Instagram Reels.
+    </p>
+    <button class="create-btn" onclick="showPage('projects')">
+      + Create a Project
+    </button>
   </div>
-</header>
-
-<div class="welcome">
-  <h1>Create Something<br>
-  Beautiful ✨</h1>
-
-  <p>
-    Turn your ideas and shayari<br>
-    into beautiful AI videos.
-  </p>
-
-  <button class="create-btn"
-  onclick="showPage('projects')">
-    + Create a Project
-  </button>
-</div>
-
 </section>
 
-<!-- PROJECT SCREEN -->
-
+<!-- 2. PROJECT SCREEN -->
 <section id="projects" class="page">
+  <button class="back" onclick="showPage('home')">← Back</button>
 
-<button class="back" onclick="showPage('home')">
-  ← Back
-</button>
-
-<div class="project-title">
-  <h2>Create a Project</h2>
-  <p>What would you like to create?</p>
-</div>
-
-<div class="project" onclick="showPage('shayari')">
-
-  <div class="project-icon">📝</div>
-
-  <div class="project-info">
-    <h3>Shayari Videos</h3>
-    <p>Create beautiful videos with AI</p>
+  <div class="project-title">
+    <h2>Create a Project</h2>
+    <p>What would you like to create?</p>
   </div>
 
-  <div class="arrow">›</div>
-
-</div>
-
-<div class="project" style="opacity:.5;cursor:default">
-
-  <div class="project-icon">＋</div>
-
-  <div class="project-info">
-    <h3>More Projects</h3>
-    <p>New features coming soon</p>
+  <div class="project" onclick="showPage('shayariOptions')">
+    <div class="project-icon">📝</div>
+    <div class="project-info">
+      <h3>Shayari Videos</h3>
+      <p>Create AI reels with voice & BGM</p>
+    </div>
+    <div class="arrow">›</div>
   </div>
 
-</div>
-
+  <div class="project" style="opacity:.5;cursor:default">
+    <div class="project-icon">＋</div>
+    <div class="project-info">
+      <h3>More Projects</h3>
+      <p>New features coming soon</p>
+    </div>
+  </div>
 </section>
 
-<!-- SHAYARI SCREEN - NEXT STEP PLACEHOLDER -->
+<!-- 3. SHAYARI OPTIONS SCREEN (Write / Import) -->
+<section id="shayariOptions" class="page">
+  <button class="back" onclick="showPage('projects')">← Back</button>
 
-<section id="shayari" class="page">
+  <div class="project-title">
+    <h2>Shayari Videos ✨</h2>
+    <p>Apna option chunein AI Reel banane ke liye</p>
+  </div>
 
-<button class="back" onclick="showPage('projects')">
-  ← Back
-</button>
+  <div class="project" onclick="showPage('writeShayari')">
+    <div class="project-icon">✍️</div>
+    <div class="project-info">
+      <h3>Write a Shayari</h3>
+      <p>Likhkar AI Voice, BGM & Video lagayein</p>
+    </div>
+    <div class="arrow">›</div>
+  </div>
 
-<div class="project-title">
-  <h2>Shayari Videos ✨</h2>
-  <p>Your AI Shayari Studio will start here.</p>
-</div>
+  <div class="project" onclick="showPage('importFile')">
+    <div class="project-icon">📁</div>
+    <div class="project-info">
+      <h3>Import File</h3>
+      <p>Gallery se Photo, Video ya Audio dalein</p>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+</section>
 
+<!-- 4. WRITE A SHAYARI SCREEN -->
+<section id="writeShayari" class="page">
+  <button class="back" onclick="showPage('shayariOptions')">← Back</button>
+
+  <div class="project-title">
+    <h2>Write a Shayari ✍️</h2>
+    <p>Shayari likhein aur category chunein</p>
+  </div>
+
+  <div class="editor-box">
+    <label>Aapki Shayari:</label>
+    <textarea id="shayariText" placeholder="Yahan apni shayari likhein...&#10;Jaise: Dil ki baaton ko lafzon mein sajana mushkil hai..."></textarea>
+  </div>
+
+  <div class="editor-box">
+    <label>Category Chunein (Auto Mood, Music & Video):</label>
+    <div class="categories" id="categoryGrid">
+      <div class="cat-btn selected" data-cat="Sad">😢 Sad</div>
+      <div class="cat-btn" data-cat="Love">❤️ Love</div>
+      <div class="cat-btn" data-cat="Romantic">🌹 Romantic</div>
+      <div class="cat-btn" data-cat="Bewafa">💔 Bewafa</div>
+      <div class="cat-btn" data-cat="Motivational">🔥 Motivational</div>
+      <div class="cat-btn" data-cat="Dosti">🤝 Dosti</div>
+      <div class="cat-btn" data-cat="Attitude">😎 Attitude</div>
+      <div class="cat-btn" data-cat="Zindagi">🌙 Zindagi</div>
+      <div class="cat-btn" data-cat="Yaadein">🌧️ Yaadein</div>
+      <div class="cat-btn" data-cat="Dard">🥀 Dard</div>
+      <div class="cat-btn" data-cat="Sufi">✨ Sufi</div>
+      <div class="cat-btn" data-cat="Funny">😂 Funny</div>
+    </div>
+  </div>
+
+  <button class="create-btn" onclick="startWriteGeneration()">
+    ✨ Generate AI Reel
+  </button>
+</section>
+
+<!-- 5. IMPORT FILE SCREEN -->
+<section id="importFile" class="page">
+  <button class="back" onclick="showPage('shayariOptions')">← Back</button>
+
+  <div class="project-title">
+    <h2>Import File 📁</h2>
+    <p>Gallery se apni Photos, Videos ya recorded Audio select karein</p>
+  </div>
+
+  <input type="file" id="mediaInput" accept="image/*,video/*,audio/*" style="display:none" onchange="handleFileSelect(event)">
+
+  <div class="upload-box" onclick="document.getElementById('mediaInput').click()">
+    <span>📲</span>
+    <p>Tap karke Gallery kholein</p>
+    <small>Supports: Photos, Videos & Recorded Shayari Audio</small>
+  </div>
+
+  <div id="fileInfo"></div>
+
+  <div class="editor-box">
+    <label>Mood / Category (AI Background Song ke liye):</label>
+    <div class="categories" id="importCategoryGrid">
+      <div class="cat-btn selected" data-cat="Sad">😢 Sad</div>
+      <div class="cat-btn" data-cat="Love">❤️ Love</div>
+      <div class="cat-btn" data-cat="Nature">🌿 Nature</div>
+      <div class="cat-btn" data-cat="Dosti">🤝 Dosti</div>
+      <div class="cat-btn" data-cat="Motivational">🔥 Motivational</div>
+      <div class="cat-btn" data-cat="Yaadein">🌧️ Yaadein</div>
+    </div>
+  </div>
+
+  <button class="create-btn" onclick="startImportGeneration()">
+    🤖 Auto-Edit with AI
+  </button>
+</section>
+
+<!-- 6. AI PROCESSING SCREEN -->
+<section id="processing" class="page">
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <h2>AI Reel Ban Rahi Hai...</h2>
+    <p style="color:#999; font-size:13px; margin-top:8px;">Estimated time: 2-3 mins (Demo preview ready in seconds)</p>
+
+    <div class="ai-steps">
+      <div class="ai-step" id="step1">⏳ Shayari aur mood samajh raha hai...</div>
+      <div class="ai-step" id="step2">⏳ AI Voice / Audio sync ho raha hai...</div>
+      <div class="ai-step" id="step3">⏳ Matching background song lag raha hai...</div>
+      <div class="ai-step" id="step4">⏳ Background video & auto lyrics edit ho rahe hain...</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. REEL PREVIEW SCREEN -->
+<section id="preview" class="page">
+  <button class="back" onclick="stopPlayback(); showPage('shayariOptions')">← Create New</button>
+
+  <div class="reel-container" id="reelBox">
+    <div class="reel-tag" id="reelTag">Sad • AI Reel</div>
+    <div id="bgMediaContainer"></div>
+    <div class="reel-overlay">
+      <div class="reel-text" id="reelLyrics"></div>
+    </div>
+    <div class="music-bar">
+      <span id="musicTitle">🎵 Auto BGM: Sad Piano Lofi</span>
+      <span>9:16 Reel</span>
+    </div>
+  </div>
+
+  <audio id="uploadedAudio" controls style="width:100%; margin-top:12px; display:none;"></audio>
+
+  <div class="action-row">
+    <button class="sec-btn" onclick="replayShayari()">🔊 Play Voice</button>
+    <button class="sec-btn" style="background:linear-gradient(110deg,#a855f7,#6366f1); border:none;" onclick="alert('Export ready! Backend API (FFmpeg) connect hone par direct MP4 download hoga.')">⬇ Save Reel</button>
+  </div>
 </section>
 
 </div>
 
 <script>
+let selectedCategory = "Sad";
+let importCategory = "Sad";
+let currentShayari = "";
+let uploadedFile = null;
+let uploadedFileURL = null;
+
+// Category Themes (Background gradient & Auto Song Name)
+const categoryThemes = {
+  "Sad": { bg: "linear-gradient(160deg, #0f172a, #1e1b4b, #000000)", song: "🎵 Sad Rainy Piano Lofi" },
+  "Love": { bg: "linear-gradient(160deg, #4c0519, #881337, #0f0710)", song: "🎵 Romantic Guitar Soft" },
+  "Romantic": { bg: "linear-gradient(160deg, #500724, #be185d, #110814)", song: "🎵 Soulful Flute & Beats" },
+  "Bewafa": { bg: "linear-gradient(160deg, #18181b, #3f1d2e, #000000)", song: "🎵 Heartbreak Violin BGM" },
+  "Motivational": { bg: "linear-gradient(160deg, #451a03, #78350f, #0c0a09)", song: "🎵 Epic Rise Instrumental" },
+  "Dosti": { bg: "linear-gradient(160deg, #064e3b, #0f766e, #022c22)", song: "🎵 Warm Acoustic Memories" },
+  "Attitude": { bg: "linear-gradient(160deg, #1e1b4b, #3b0764, #09090b)", song: "🎵 Heavy Bass Phonk" },
+  "Zindagi": { bg: "linear-gradient(160deg, #172554, #312e81, #09090b)", song: "🎵 Deep Night Ambient" },
+  "Yaadein": { bg: "linear-gradient(160deg, #27272a, #3b0764, #09090b)", song: "🎵 Nostalgic Slow Reverb" },
+  "Dard": { bg: "linear-gradient(160deg, #0a0a0a, #311022, #000000)", song: "🎵 Emotional Cello BGM" },
+  "Sufi": { bg: "linear-gradient(160deg, #14532d, #365314, #052e16)", song: "🎵 Peaceful Sufi Harmonium" },
+  "Funny": { bg: "linear-gradient(160deg, #713f12, #854d0e, #1c1917)", song: "🎵 Quirky Lo-Fi Beat" },
+  "Nature": { bg: "linear-gradient(160deg, #064e3b, #14532d, #022c22)", song: "🎵 Soft Forest & Rain" }
+};
 
 function showPage(pageId) {
-
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
-
 }
 
+// Category click handlers (Write screen)
+document.querySelectorAll('#categoryGrid .cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#categoryGrid .cat-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedCategory = btn.getAttribute('data-cat');
+  });
+});
+
+// Category click handlers (Import screen)
+document.querySelectorAll('#importCategoryGrid .cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#importCategoryGrid .cat-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    importCategory = btn.getAttribute('data-cat');
+  });
+});
+
+// Handle gallery file selection
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  uploadedFile = file;
+  uploadedFileURL = URL.createObjectURL(file);
+  const info = document.getElementById('fileInfo');
+  info.style.display = 'block';
+  info.innerHTML = `✅ Selected: <strong>${file.name}</strong> (${file.type || 'Media file'})`;
+}
+
+// Start AI Processing for Write Shayari
+function startWriteGeneration() {
+  const text = document.getElementById('shayariText').value.trim();
+  if (!text) {
+    alert("Pehle apni shayari likhein!");
+    return;
+  }
+  currentShayari = text;
+  runAISimulation(selectedCategory, false);
+}
+
+// Start AI Processing for Import File
+function startImportGeneration() {
+  if (!uploadedFile) {
+    alert("Pehle gallery se koi Photo, Video ya Audio file select karein!");
+    return;
+  }
+  currentShayari = uploadedFile.type.startsWith('audio')
+    ? "♪ AI ne aapki recorded shayari sun kar lyrics sync kar diye hain... ♪"
+    : "Teri yaadon ka aalam aaj bhi waisa hai,\nJaise baarish mein koi geet purana...";
+  runAISimulation(importCategory, true);
+}
+
+function runAISimulation(category, isImport) {
+  showPage('processing');
+  const steps = ['step1', 'step2', 'step3', 'step4'];
+  steps.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('done');
+    el.innerHTML = el.innerHTML.replace('✅', '⏳');
+  });
+
+  steps.forEach((id, index) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      el.classList.add('done');
+      el.innerHTML = el.innerHTML.replace('⏳', '✅');
+    }, (index + 1) * 700);
+  });
+
+  setTimeout(() => {
+    buildPreview(category, isImport);
+    showPage('preview');
+  }, 3300);
+}
+
+function buildPreview(category, isImport) {
+  const theme = categoryThemes[category] || categoryThemes["Sad"];
+  const reelBox = document.getElementById('reelBox');
+  const bgContainer = document.getElementById('bgMediaContainer');
+  const audioEl = document.getElementById('uploadedAudio');
+
+  reelBox.style.background = theme.bg;
+  document.getElementById('reelTag').textContent = `${category} • AI Reel`;
+  document.getElementById('musicTitle').textContent = theme.song;
+  document.getElementById('reelLyrics').textContent = currentShayari;
+
+  bgContainer.innerHTML = '';
+  audioEl.style.display = 'none';
+  audioEl.src = '';
+
+  if (isImport && uploadedFile) {
+    if (uploadedFile.type.startsWith('image/')) {
+      bgContainer.innerHTML = `<img src="${uploadedFileURL}" class="reel-bg-media" alt="bg">`;
+    } else if (uploadedFile.type.startsWith('video/')) {
+      bgContainer.innerHTML = `<video src="${uploadedFileURL}" class="reel-bg-media" autoplay loop muted playsinline></video>`;
+    } else if (uploadedFile.type.startsWith('audio/')) {
+      audioEl.src = uploadedFileURL;
+      audioEl.style.display = 'block';
+      audioEl.play().catch(() => {});
+    }
+  } else {
+    replayShayari();
+  }
+}
+
+// Browser AI Voice Preview
+function replayShayari() {
+  stopPlayback();
+  if ('speechSynthesis' in window && currentShayari) {
+    const utter = new SpeechSynthesisUtterance(currentShayari);
+    utter.lang = 'hi-IN';
+    utter.rate = 0.85;
+    utter.pitch = 0.9;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+function stopPlayback() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const audioEl = document.getElementById('uploadedAudio');
+  audioEl.pause();
+}
 </script>
 
 </body>
